@@ -71,3 +71,11 @@ Press q to close the webcam window.
 - Add more obstacle classes.
 - Test on real-world robotics camera footage.
 - Optimize inference for edge devices.
+
+## Detection Results
+
+### PyTorch Model (YOLO11n)
+![PyTorch Detection](screenshots/pytorch_detection.png)
+
+### ONNX Model
+![ONNX Detection](screenshots/onnx_detection.png)
