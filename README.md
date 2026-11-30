@@ -79,3 +79,47 @@ Press q to close the webcam window.
 
 ### ONNX Model
 ![ONNX Detection](screenshots/onnx_detection.png)
+
+## Performance Evaluation
+
+The trained YOLO11n model was evaluated on a CPU using the test dataset.
+
+| Parameter | Result |
+|---|---|
+| Model | YOLO11n |
+| Execution device | CPU |
+| Input resolution | 320 × 320 |
+| Benchmark iterations | 30 |
+| Average inference time | 37.04 ms |
+| Approximate inference speed | 27 FPS |
+
+The benchmark measures PyTorch model inference on the CPU. The reported FPS is an approximate average calculated from the measured inference time. It does not represent complete camera-to-robot system latency.
+
+## Distance Estimation
+
+The project uses monocular distance estimation based on the pinhole camera model:
+
+**Distance = (Focal Length × Actual Object Height) / Pixel Height**
+
+The current implementation uses:
+- Assumed traffic cone height: 0.5 metres.
+- Assumed horizontal camera field of view: 70 degrees.
+- Image reference width: 640 pixels.
+
+These parameters are assumptions rather than experimentally calibrated camera measurements. Therefore, the estimated distance is approximate and should not be treated as ground-truth measurement.
+
+## Limitations
+
+- The current model is trained to detect traffic cones only.
+- Detection performance depends on lighting, image quality, object visibility and dataset diversity.
+- Distance estimation requires actual camera calibration for improved accuracy.
+- The reported 27 FPS is a CPU benchmark, not an embedded-device or GPU performance result.
+- ONNX export was completed, but its inference speed has not been independently benchmarked.
+
+## Future Scope
+
+- Add additional obstacle categories such as barriers and stop signs.
+- Perform camera calibration for more reliable distance estimation.
+- Evaluate ONNX Runtime performance.
+- Deploy and test the model on an embedded robotics platform.
+- Integrate detection and distance estimation with a ROS 2 navigation pipeline.
