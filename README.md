@@ -1,3 +1,9 @@
+**Name:** R Sneha   
+**GitHub:** sneha23ee  
+**Email:** sneha23ravi@gmail.com  
+**Phone:** 8078358052
+
+
 # Traffic Cone Detection and Distance Estimation
 
 ## Project Overview
