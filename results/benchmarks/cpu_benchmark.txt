@@ -1,0 +1,4 @@
+Device: CPU
+Iterations: 30
+Average inference time: 37.04 ms
+Approximate FPS: 27.0
